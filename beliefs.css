@@ -91,24 +91,6 @@
   .tbl { width: 108px; font-size: 11px; }
   .lens { width: 100px; height: 100px; margin: -50px 0 0 -50px; }
 }
-/* Archive: The Odin Project progress */
-.odin { display: block; margin-top: 20px; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; transition: border-color .2s, box-shadow .2s; }
-.odin:hover { border-color: #A8C7FA; box-shadow: 0 12px 28px rgba(11,87,208,.08); }
-.odin-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; color: var(--ink-2); margin-bottom: 14px; }
-.odin-head b { color: var(--ink); }
-.odin-count { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--yellow-card); color: #3D2E00; }
-.odin-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; }
-.odin-bars p { display: grid; grid-template-columns: 150px 1fr 40px; align-items: center; gap: 10px; font-size: 13px; }
-.odin-bars i { height: 6px; border-radius: 3px; background: #E8EAED; position: relative; overflow: hidden; }
-.odin-bars i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--blue); transform-origin: left; transform: scaleX(0); transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
-.archive.in .odin-bars i::after { transform: scaleX(calc(var(--p) / 100)); }
-.odin-bars p:nth-child(2) i::after { transition-delay: .08s; } .odin-bars p:nth-child(3) i::after { transition-delay: .16s; }
-.odin-bars p:nth-child(4) i::after { transition-delay: .24s; } .odin-bars p:nth-child(5) i::after { transition-delay: .32s; }
-.odin-bars p:nth-child(6) i::after { transition-delay: .4s; } .odin-bars p:nth-child(7) i::after { transition-delay: .48s; }
-.odin-bars em { font-style: normal; font-family: var(--sans); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; color: var(--ink-2); }
-@media (max-width: 760px) { .odin-bars { grid-template-columns: 1fr; } .odin-bars p { grid-template-columns: 130px 1fr 40px; } }
-
 @media (prefers-reduced-motion: reduce) {
-  .odin-bars i::after { transition: none; }
   .schema .links path, .mock-list.loading li::after { animation: none; }
 }
