@@ -133,7 +133,32 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .belief .n { display: inline-block; transition: transform .5s cubic-bezier(.2,.9,.3,1.4); }
 .belief:hover .n { transform: rotate(-8deg) scale(1.15); }
 
+/* Icons & logos */
+.i { display: inline-block; flex: none; vertical-align: -3px; }
+.btn .ico { color: #fff; }
+.link span { display: inline-flex; vertical-align: -2px; }
+.case .go .arr { display: inline-flex; transition: transform .25s; }
+.case .go:hover .arr { transform: translate(2px, -2px); }
+.logo-mark { width: 40px; height: 40px; object-fit: contain; flex: none; }
+.case .brand { display: flex; align-items: center; gap: 12px; }
+.case.dark .logo-mark { background: #fff; border-radius: 10px; padding: 6px; }
+.row .org { display: flex; align-items: center; gap: 14px; }
+.row .logo-mark { width: 44px; height: 44px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px; }
+.archive li a { display: inline-flex; align-items: center; gap: 6px; }
+.nav .icon-link { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; color: var(--ink-2); transition: color .2s, background .2s, transform .2s; }
+.nav .icon-link:hover { color: var(--ink); background: rgba(31,31,31,.06); transform: translateY(-1px); }
+.socials { flex-wrap: wrap; }
+.socials a, .copy-mail { display: inline-flex; align-items: center; gap: 8px; }
+.copy-mail { padding: 10px 18px; border: 1px dashed #BDC1C6; border-radius: 999px; background: var(--card); font-weight: 500; font-size: 15px; cursor: copy; transition: border-color .2s, color .2s; max-width: 100%; }
+.copy-mail span { overflow: hidden; text-overflow: ellipsis; }
+.copy-mail:hover { border-color: var(--blue); color: var(--blue); }
+
 @media (max-width: 960px) { .printer { right: 0; top: -12px; } }
+@media (max-width: 640px) {
+  .nav { gap: 0; }
+  .nav .icon-link { width: 36px; height: 36px; }
+  .nav .cta { margin-left: 4px; }
+}
 @media (max-width: 640px) { .printer, .redline, .grid-btn { display: none; } }
 @media (hover: none) { .redline { display: none; } }
 @media (prefers-reduced-motion: reduce) {
@@ -142,3 +167,4 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .sec-head h2 .w > span { transform: none; }
   .hero h1 em.mark { background-size: 100% 100%; }
 }
+.logo-mark.initials { display: grid; place-items: center; font-size: 13px; font-weight: 700; letter-spacing: -0.02em; color: var(--blue); }

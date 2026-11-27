@@ -80,6 +80,11 @@ $('#color-chip').addEventListener('click', async () => {
   catch { toast('#F8F9FA, the page surface'); }
 });
 
+$('#copy-mail').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('aniskehila22@gmail.com'); toast('Email copied'); }
+  catch { location.href = 'mailto:aniskehila22@gmail.com'; }
+});
+
 /* ---------- Name: click to see other sides ---------- */
 (() => {
   const el = $('#name');

@@ -226,7 +226,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }
-  .nav a:not(.cta) { display: none; }
+  .nav a:not(.cta):not(.icon-link) { display: none; }
   .tools { grid-template-columns: 1fr; }
   .case { min-height: 0; padding: 24px; border-radius: 22px; }
   .archive { grid-template-columns: 1fr; gap: 12px; padding: 24px; }
