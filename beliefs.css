@@ -23,7 +23,7 @@
 .mock-bar span { margin-left: 8px; }
 .mock-list { list-style: none; padding: 6px 0; }
 .mock-list li { display: grid; grid-template-columns: 52px 1fr auto; gap: 8px; align-items: center; padding: 8px 12px; font-size: 13px; position: relative; }
-.mock-list li em { font-style: normal; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #CEEAD6; color: #0D652D; }
+.mock-list li em { font-family: var(--sans); font-style: normal; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #CEEAD6; color: #0D652D; }
 .mock-list li > * { transition: opacity .25s; }
 .mock-list li::after { content: ""; position: absolute; inset: 9px 12px; border-radius: 6px; opacity: 0; pointer-events: none;
   background: linear-gradient(90deg, #EEF0F2 25%, #F8F9FA 50%, #EEF0F2 75%); background-size: 200% 100%; transition: opacity .2s; }
@@ -53,11 +53,14 @@
 
 /* 03 lens */
 .lens-stage { touch-action: none; cursor: none; }
-.note { width: min(330px, 90%); background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px; box-shadow: 0 10px 30px rgba(31,31,31,.06); }
+/* Both notes share one grid cell so the hidden one always sits exactly under the visible one */
+.notes { display: grid; width: min(330px, 90%); }
+.notes > .note { grid-area: 1 / 1; }
+.note { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px; box-shadow: 0 10px 30px rgba(31,31,31,.06); }
 .note { min-height: 118px; }
 .note small { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 6px; }
 .note strong { font-size: 18px; letter-spacing: -0.02em; line-height: 1.3; }
-.note.meant { position: absolute; background: #0B0B0C; border-color: #0B0B0C; clip-path: circle(0 at var(--lx, 50%) var(--ly, 50%)); transition: clip-path .25s; }
+.note.meant { background: #0B0B0C; border-color: #0B0B0C; clip-path: circle(0 at var(--lx, 50%) var(--ly, 50%)); transition: clip-path .25s; }
 .note.meant small { color: var(--yellow); }
 .note.meant strong { color: #fff; }
 .lens-stage.on .note.meant { clip-path: circle(58px at var(--lx) var(--ly)); transition: none; }
