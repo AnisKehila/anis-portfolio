@@ -14,7 +14,7 @@
     Work:    { down: 'Four systems, all running in production.', up: 'Back to the work. Hover a card, it tilts.' },
     Path:    { down: 'From university intern to leading an ERP.', up: 'Rewinding the path.' },
     Toolbox: { down: 'Boring tools, on purpose. They hold up.', up: 'Tools again. Same ones, still boring.' },
-    Beliefs: { down: 'Each drawing here is live. Play with them.', up: 'Missed one? Drag the tables in 02.' },
+    Beliefs: { down: 'Each drawing here is live. Play with them.', up: 'Missed one? Try the AI seesaw in 05.' },
     Contact: { down: 'Last stop. The email button copies, too.', up: 'Still here? Say hi.' },
   };
   const FACTS = [

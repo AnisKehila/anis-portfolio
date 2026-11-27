@@ -11,10 +11,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=12">
-  <link rel="stylesheet" href="motion.css?v=12">
-  <link rel="stylesheet" href="beliefs.css?v=12">
-  <link rel="stylesheet" href="island.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="motion.css?v=13">
+  <link rel="stylesheet" href="beliefs.css?v=13">
+  <link rel="stylesheet" href="island.css?v=13">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -114,6 +114,7 @@
           </div>
         </div>
         <div class="sync-card" id="sync">
+          <span class="sim-tag">Live simulation · FULLLOYAL</span>
           <div class="sync-net" aria-hidden="true">
             <div class="node">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
@@ -288,7 +289,7 @@
         <div class="sec-head reveal">
           <div>
             <p class="eyebrow">How I work</p>
-            <h2>Four <em>beliefs.</em></h2>
+            <h2>Five <em>beliefs.</em></h2>
           </div>
           <p>What I care about beyond the code, and what you can hold me to.</p>
         </div>
@@ -371,6 +372,27 @@
               </div>
             </div>
           </article>
+
+          <article class="belief reveal">
+            <div class="belief-copy">
+              <span class="n">05</span>
+              <h3>Engineer with AI.</h3>
+              <p>I build AI into products and into how I ship: agents, MCP servers, copilots. The rule I follow: the more that's at stake, the more a person decides.</p>
+            </div>
+            <div class="stage seesaw" id="st-ai">
+              <div class="see" aria-hidden="true">
+                <div class="beam" id="ai-beam">
+                  <span class="who ai"><i>✦</i> AI</span>
+                  <span class="who you"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><circle cx="12" cy="7" r="4.5"/><path d="M3.5 22a8.5 8.5 0 0 1 17 0z"/></svg> You</span>
+                </div>
+                <div class="fulcrum"></div>
+              </div>
+              <input type="range" id="ai-stake" min="0" max="100" value="15" aria-label="How much is at stake" aria-describedby="ai-rule">
+              <div class="stake-scale" aria-hidden="true"><span>little at stake</span><span>a lot at stake</span></div>
+              <p class="scenario" id="ai-scn">Tagging product photos</p>
+              <p class="rule" id="ai-rule" aria-live="polite">AI acts. You can undo it.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -396,8 +418,8 @@
     <div class="wrap"><span>&copy; <span id="year">2026</span> Anis Kehila</span><span>Hand-written HTML, CSS &amp; a little JS.</span></div>
   </footer>
 
-  <script src="main.js?v=12"></script>
-  <script src="beliefs.js?v=12"></script>
-  <script src="island.js?v=12"></script>
+  <script src="main.js?v=13"></script>
+  <script src="beliefs.js?v=13"></script>
+  <script src="island.js?v=13"></script>
 </body>
 </html>

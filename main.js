@@ -29,10 +29,10 @@ const hero = $('.hero');
 })();
 
 /* ---------- Toast ---------- */
-const toast = (msg) => {
+const toast = (msg, ms = 1800) => {
   const t = $('#toast');
   t.textContent = msg; t.classList.add('show');
-  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1800);
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), ms);
 };
 
 /* ---------- Header: border, eyes, section pill, scroll ring ---------- */
@@ -167,9 +167,16 @@ new ResizeObserver(() => { dim.textContent = `${frame.offsetWidth} × ${frame.of
     cap.textContent = flushed.length ? `Back online. ${flushed.length} synced, zero duplicates.` : 'Offline-first, by default.';
   };
 
-  // Any click hands control to the visitor
-  wifi.addEventListener('click', () => { auto = false; setOnline(!online); });
-  $('#sync-add').addEventListener('click', () => { auto = false; addOrder(); });
+  // Any click hands control to the visitor; the first one explains what they're playing with
+  let explained = false;
+  const takeOver = () => {
+    auto = false;
+    if (explained) return;
+    explained = true;
+    toast('This simulates FULLLOYAL: field reps keep selling offline, orders sync when signal returns.', 5000);
+  };
+  wifi.addEventListener('click', () => { takeOver(); setOnline(!online); });
+  $('#sync-add').addEventListener('click', () => { takeOver(); addOrder(); });
 
   for (let i = 0; i < 3; i++) addOrder();
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(card);

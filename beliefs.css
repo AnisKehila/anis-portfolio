@@ -83,6 +83,24 @@
 .record p.locked::after { opacity: 1; transform: none; }
 .record p > b { margin-left: auto; }
 
+/* 05 AI seesaw: the more at stake, the more weight on the human side */
+.seesaw { gap: 14px; }
+.see { position: relative; width: min(340px, 100%); height: 120px; }
+.beam { position: absolute; left: 0; right: 0; top: 58px; height: 4px; border-radius: 2px; background: var(--ink); transform: rotate(var(--tilt, -10deg)); transition: transform .6s cubic-bezier(.3,1.4,.5,1); }
+.who { position: absolute; bottom: 6px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 700; white-space: nowrap;
+  transform: rotate(calc(var(--tilt, -10deg) * -1)) scale(var(--s, 1)); transform-origin: bottom center; transition: transform .6s cubic-bezier(.3,1.4,.5,1); }
+.who.ai { left: 0; background: #EDE7FE; color: #5B3FE0; --s: var(--ai-s, 1); }
+.who.ai i { font-style: normal; font-size: 11px; }
+.who.you { right: 0; background: var(--yellow-card); color: #3D2E00; --s: var(--you-s, 1); }
+.fulcrum { position: absolute; left: 50%; top: 62px; transform: translateX(-50%); width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-bottom: 24px solid #3c4043; }
+.seesaw input[type=range] { width: min(340px, 100%); accent-color: var(--ink); }
+.stake-scale { width: min(340px, 100%); display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-2); margin-top: -8px; }
+.scenario { font-size: 13px; color: var(--ink-2); }
+.rule { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; text-align: center; margin-top: -8px; }
+
+/* Sync card label */
+.sim-tag { position: absolute; top: 12px; left: 14px; font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--ink-3); }
+
 @media (max-width: 960px) {
   .belief { grid-template-columns: 1fr; gap: 28px; padding: 44px 0; }
 }

@@ -86,6 +86,27 @@
     new ResizeObserver(park).observe(stage);
   }
 
+  /* 05 AI seesaw: stakes decide who holds the controls */
+  {
+    const stage = $('#st-ai'), input = $('#ai-stake'), scn = $('#ai-scn'), rule = $('#ai-rule');
+    const LEVELS = [
+      [25, 'Tagging product photos', 'AI acts. You can undo it.'],
+      [50, 'Drafting a reply to a client', 'AI drafts. You hit send.'],
+      [75, 'Suggesting a restock quantity', 'AI suggests. You approve.'],
+      [101, 'Posting a payment to an invoice', 'You decide. AI lays out the facts.'],
+    ];
+    const update = () => {
+      const v = +input.value, t = v / 100;
+      stage.style.setProperty('--tilt', `${(-12 + t * 24).toFixed(1)}deg`);
+      stage.style.setProperty('--ai-s', (1.15 - t * 0.3).toFixed(2));
+      stage.style.setProperty('--you-s', (0.85 + t * 0.3).toFixed(2));
+      const [, s, r] = LEVELS.find(([max]) => v < max);
+      scn.textContent = s; rule.textContent = r;
+    };
+    input.addEventListener('input', update);
+    update();
+  }
+
   /* 04 Roles: each role sees only what its job needs */
   {
     const stage = $('#st-roles'), badge = $('#role-badge');
