@@ -151,8 +151,9 @@ new ResizeObserver(() => { dim.textContent = `${frame.offsetWidth} × ${frame.of
     if (reduced) return done();
     const p = document.createElement('span');
     p.className = 'packet';
-    p.addEventListener('animationend', () => { p.remove(); done(); });
     wire.appendChild(p);
+    // Timer, not animationend: paused animations (background tab, power saving) never fire it
+    setTimeout(() => { p.remove(); done(); }, 700);
   }, delay);
   const updateQueue = () => { q.textContent = queued.length; q.classList.toggle('show', queued.length > 0); };
 
