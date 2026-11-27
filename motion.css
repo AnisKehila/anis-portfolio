@@ -94,12 +94,38 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* Magnetic buttons */
 .magnetic { transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .2s; }
 
-/* Matrix card */
-.matrix-card { cursor: pointer; transition: border-color .3s, box-shadow .3s; position: relative; width: 100%; }
-.matrix-card:hover { border-color: #A8C7FA; box-shadow: 0 20px 40px rgba(11,87,208,.08); }
-.matrix i { transition: background .4s, transform .35s cubic-bezier(.2,.8,.2,1); }
-.matrix-card .caption { transition: transform .2s; }
-.matrix-card:active .caption { transform: scale(.95); }
+/* Offline-first sync demo */
+.sync-card { position: relative; width: 100%; transition: border-color .3s, box-shadow .3s; }
+.sync-card:hover { border-color: #A8C7FA; box-shadow: 0 20px 40px rgba(11,87,208,.08); }
+.sync-net { display: flex; align-items: center; width: 100%; max-width: 320px; }
+.node { position: relative; display: grid; justify-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.node svg { width: 52px; height: 52px; padding: 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); color: var(--ink); box-shadow: 0 6px 16px rgba(31,31,31,.06); }
+.queue { position: absolute; top: -6px; right: -8px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #F9AB00; color: #fff; font-size: 12px; display: grid; place-items: center; transform: scale(0); transition: transform .3s cubic-bezier(.2,.9,.3,1.4); }
+.queue.show { transform: scale(1); }
+.wire { flex: 1; height: 2px; margin: 0 10px 22px; position: relative; background: repeating-linear-gradient(90deg, var(--blue) 0 6px, transparent 6px 11px); transition: opacity .3s; }
+.wire .cut { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0); width: 22px; height: 22px; border-radius: 50%; background: #D93025; color: #fff; font-size: 14px; font-weight: 700; display: grid; place-items: center; transition: transform .3s cubic-bezier(.2,.9,.3,1.4); }
+.sync-card.offline .wire { background: repeating-linear-gradient(90deg, #BDC1C6 0 6px, transparent 6px 11px); }
+.sync-card.offline .wire .cut { transform: translate(-50%, -50%) scale(1); }
+.packet { position: absolute; top: 50%; left: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px rgba(11,87,208,.18); animation: travel .7s cubic-bezier(.5,0,.5,1) forwards; }
+@keyframes travel { to { left: 100%; } }
+
+.sync-list { list-style: none; width: 100%; max-width: 320px; display: grid; gap: 6px; min-height: 152px; align-content: start; }
+.sync-list li { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-size: 13px; animation: slideIn .35s cubic-bezier(.2,.8,.2,1); }
+.sync-list li b { font-variant-numeric: tabular-nums; }
+.sync-list li span { flex: 1; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sync-list li em { font: 600 11px/1 var(--sans); padding: 4px 8px; border-radius: 999px; background: #FEEFC3; color: #7A5900; transition: background .3s, color .3s; }
+.sync-list li.syncing em { background: var(--blue-soft); color: var(--blue); }
+.sync-list li.synced em { background: #CEEAD6; color: #0D652D; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(-8px); } }
+
+.sync-ctl { display: flex; gap: 8px; }
+.sync-ctl button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid var(--line); background: var(--card); transition: background .2s, color .2s, border-color .2s; }
+.sync-ctl .wifi { color: #0D652D; background: #E6F4EA; border-color: #CEEAD6; }
+.sync-card.offline .sync-ctl .wifi { color: #A50E0E; background: #FCE8E6; border-color: #FAD2CF; }
+.sync-ctl .add:hover { border-color: var(--blue); color: var(--blue); }
+.sync-card .caption { padding: 8px 16px; font-size: 14px; transition: color .3s; }
+.sync-card.offline .caption { color: #A50E0E; }
+@media (prefers-reduced-motion: reduce) { .packet, .sync-list li { animation: none; } }
 .coords { font-variant-numeric: tabular-nums; }
 
 /* Headings: words rise in */

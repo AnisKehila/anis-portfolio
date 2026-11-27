@@ -101,16 +101,12 @@ em, .serif { font-family: var(--serif); font-style: italic; font-weight: 400; le
 .link span { display: inline-block; transition: transform .2s; }
 .link:hover span { transform: translateX(4px); }
 
-.matrix-card {
+.sync-card {
   background: rgba(255,255,255,.6); border: 1px solid var(--line); border-radius: 20px;
-  aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
-  padding: 32px;
+  aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  padding: 28px;
 }
-.matrix { display: grid; gap: 6px; }
-.matrix i { width: 14px; height: 14px; border-radius: 50%; background: #E3E5E8; transition: background .5s, transform .5s; }
-.matrix i.on { background: #BDC1C6; }
-.matrix i.hot { background: var(--blue); transform: scale(1.15); }
-.matrix-card .caption { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; font-weight: 600; color: var(--blue); font-size: 15px; text-align: center; }
+.sync-card .caption { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; font-weight: 600; color: var(--blue); font-size: 15px; text-align: center; }
 
 .hero-foot { position: absolute; bottom: 24px; left: 0; right: 0; }
 .hero-foot .wrap { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); }
@@ -218,7 +214,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   .pill { display: none; }
   .hero .wrap, .sec-head, .cards, .beliefs { grid-template-columns: 1fr; }
   .tools { grid-template-columns: 1fr 1fr; }
-  .matrix-card { max-width: 420px; }
+  .sync-card { max-width: 420px; aspect-ratio: auto; }
   .row { grid-template-columns: 1fr auto; }
   .row .role { grid-column: 1; }
   .row .what { grid-column: 1 / -1; }
