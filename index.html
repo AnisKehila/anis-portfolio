@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital@1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="beliefs.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -252,10 +253,82 @@
           <p>What I care about beyond the code, and what you can hold me to.</p>
         </div>
         <div class="beliefs">
-          <div class="belief reveal"><span class="n">i.</span><h3>If it's slow, it's broken.</h3><p>Load times and smooth interactions are features. I measure them like features.</p></div>
-          <div class="belief reveal"><span class="n">ii.</span><h3>Data done right, once.</h3><p>Schemas are designed for where the business is going, not quick hacks that turn into debt.</p></div>
-          <div class="belief reveal"><span class="n">iii.</span><h3>Understand the business first.</h3><p>I don't just code specs. I learn the workflow on the warehouse floor, then build what's actually needed.</p></div>
-          <div class="belief reveal"><span class="n">iv.</span><h3>Secure by default.</h3><p>Roles, auth and data protection are baked in from day one, never bolted on later.</p></div>
+          <article class="belief reveal">
+            <div class="belief-copy">
+              <span class="n">01</span>
+              <h3>If it's slow, it's broken.</h3>
+              <p>Load times and smooth interactions are features. I measure them like features, and I cut them like bugs.</p>
+            </div>
+            <div class="stage" id="st-speed">
+              <div class="mock">
+                <div class="mock-bar"><i></i><i></i><i></i><span>Orders</span></div>
+                <ul class="mock-list" id="speed-list">
+                  <li><b>#1042</b><span>Café El Bahia</span><em>Ready</em></li>
+                  <li><b>#1043</b><span>Supérette Amine</span><em>Packed</em></li>
+                  <li><b>#1044</b><span>Boulangerie Nour</span><em>On route</em></li>
+                  <li><b>#1045</b><span>Hanout Djamel</span><em>Ready</em></li>
+                </ul>
+              </div>
+              <div class="speed-ctl">
+                <label for="speed-in">Response time <output id="speed-out">120 ms</output></label>
+                <input type="range" id="speed-in" min="50" max="3000" step="10" value="120">
+                <span class="verdict" id="speed-verdict">Feels instant</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="belief reveal">
+            <div class="belief-copy">
+              <span class="n">02</span>
+              <h3>Data done right, once.</h3>
+              <p>Screens get redesigned. The schema underneath has to survive all of them, so I design it for where the business is going.</p>
+            </div>
+            <div class="stage schema" id="st-schema">
+              <svg class="links" aria-hidden="true"><path id="ln-a"/><path id="ln-b"/><path id="ln-c"/></svg>
+              <div class="tbl" data-id="clients" style="left:6%;top:14%"><h4>clients</h4><p><b>id</b> <i>pk</i></p><p>name</p><p>wilaya</p></div>
+              <div class="tbl" data-id="orders" style="left:40%;top:46%"><h4>orders</h4><p><b>id</b> <i>pk</i></p><p>client_id <i>fk</i></p><p>synced_at</p></div>
+              <div class="tbl" data-id="products" style="left:70%;top:10%"><h4>products</h4><p><b>id</b> <i>pk</i></p><p>sku</p><p>price</p></div>
+              <div class="tbl" data-id="lines" style="left:72%;top:60%"><h4>order_lines</h4><p>order_id <i>fk</i></p><p>product_id <i>fk</i></p><p>qty</p></div>
+              <span class="stage-hint">Drag the tables</span>
+            </div>
+          </article>
+
+          <article class="belief reveal">
+            <div class="belief-copy">
+              <span class="n">03</span>
+              <h3>Understand the business first.</h3>
+              <p>Every request arrives as a feature. I go to the warehouse floor and find the workflow behind it before writing a line.</p>
+            </div>
+            <div class="stage lens-stage" id="st-lens">
+              <div class="note asked"><small>What was asked</small><strong>Add an export-to-Excel button.</strong></div>
+              <div class="note meant" aria-hidden="true"><small>What was meant</small><strong>Accounting re-types every invoice by hand.</strong></div>
+              <span class="lens" aria-hidden="true"></span>
+              <span class="stage-hint">Move the lens over the request</span>
+            </div>
+          </article>
+
+          <article class="belief reveal">
+            <div class="belief-copy">
+              <span class="n">04</span>
+              <h3>Secure by default.</h3>
+              <p>Roles, auth and data protection are baked in from day one. Each person sees exactly what their job needs, nothing more.</p>
+            </div>
+            <div class="stage roles" id="st-roles">
+              <div class="seg" role="radiogroup" aria-label="View as">
+                <button role="radio" aria-checked="true" data-role="admin">Admin</button>
+                <button role="radio" aria-checked="false" data-role="manager">Manager</button>
+                <button role="radio" aria-checked="false" data-role="rep">Sales rep</button>
+              </div>
+              <div class="record">
+                <div class="rec-head"><b>Invoice #1042</b><span id="role-badge">admin</span></div>
+                <p data-roles="admin manager rep"><span>Client</span><b>Café El Bahia</b></p>
+                <p data-roles="admin manager rep"><span>Total</span><b>48 600 DA</b></p>
+                <p data-roles="admin manager"><span>Margin</span><b>18.4 %</b></p>
+                <p data-roles="admin"><span>Supplier cost</span><b>39 650 DA</b></p>
+                <p data-roles="admin"><span>Audit log</span><b>3 edits</b></p>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -282,5 +355,6 @@
   </footer>
 
   <script src="main.js"></script>
+  <script src="beliefs.js"></script>
 </body>
 </html>
