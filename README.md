@@ -6,4 +6,5 @@ Open `index.html` in a browser, or serve the folder with any static host (GitHub
 
 - `index.html` — content
 - `styles.css` — design tokens and layout
-- `main.js` — small interactions (dot-matrix hero, scroll reveal, active nav)
+- `motion.css` — animations and interactive bits
+- `main.js` — loader, name swap, printer mascot, dot matrix, canvas background, card tilt, reveals
