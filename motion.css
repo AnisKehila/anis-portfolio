@@ -39,7 +39,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* Pill progress ring */
-.pill { padding-right: 8px; }
 .pill .ring { transform: rotate(-90deg); }
 .pill .ring circle { fill: none; stroke: #2a2a2e; stroke-width: 3; }
 .pill .ring #ring { stroke: var(--yellow); stroke-dasharray: 56.55; stroke-dashoffset: 56.55; stroke-linecap: round; }

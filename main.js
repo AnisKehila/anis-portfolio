@@ -54,17 +54,7 @@ addEventListener('pointermove', e => {
   coords.innerHTML = `x ${Math.round(e.clientX)} &nbsp; y ${Math.round(e.clientY + scrollY)}`;
 }, { passive: true });
 
-const label = $('#pill-label');
-const navLinks = $$('.nav a');
-const spy = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (!e.isIntersecting || label.textContent === e.target.dataset.label) return;
-    label.classList.add('swap');
-    setTimeout(() => { label.textContent = e.target.dataset.label; label.classList.remove('swap'); }, 180);
-    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`));
-  });
-}, { rootMargin: '-45% 0px -50% 0px' });
-$$('section[data-label]').forEach(s => spy.observe(s));
+// Section tracking and the island's messages live in island.js
 
 /* ---------- Grid overlay ---------- */
 $('#grid-btn').addEventListener('click', e => {

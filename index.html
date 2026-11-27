@@ -11,9 +11,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=11">
-  <link rel="stylesheet" href="motion.css?v=11">
-  <link rel="stylesheet" href="beliefs.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="motion.css?v=12">
+  <link rel="stylesheet" href="beliefs.css?v=12">
+  <link rel="stylesheet" href="island.css?v=12">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -42,11 +43,6 @@
           <span class="tip">Show the grid</span>
         </button>
       </div>
-      <div class="pill" aria-hidden="true">
-        <span class="eyes"><span class="eye"></span><span class="eye"></span></span>
-        <span id="pill-label">Intro</span>
-        <svg class="ring" width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" /><circle id="ring" cx="11" cy="11" r="9" /></svg>
-      </div>
       <nav class="nav" aria-label="Primary">
         <a href="#work">Work</a>
         <a href="#path">Path</a>
@@ -57,6 +53,32 @@
       </nav>
     </div>
   </header>
+
+      <div class="pill" id="island">
+        <div class="island-row">
+          <span class="eyes" aria-hidden="true"><span class="eye"></span><span class="eye"></span></span>
+          <span id="pill-label" aria-hidden="true">Intro</span>
+          <svg class="ring" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" /><circle id="ring" cx="11" cy="11" r="9" /></svg>
+          <button class="island-close" id="island-close" aria-label="Close">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <div class="island-body">
+          <div class="island-inner">
+            <p class="island-msg" id="island-msg" role="status" aria-live="polite"></p>
+            <div class="island-end" id="island-end">
+              <p class="island-kicker">End of the tour</p>
+              <h2 class="island-title">That's everything. Thanks for scrolling <em>all the way down.</em></h2>
+              <p class="island-q" id="island-q">Quick one before you go: was it easy to follow?</p>
+              <div class="island-actions" id="island-actions">
+                <button data-a="yes" class="ia-light">Yes, clear</button>
+                <button data-a="no" class="ia-blue">Not really</button>
+                <button data-a="fact" class="ia-dark">Surprise me</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
   <main id="main">
     <section class="hero" data-label="Intro" aria-label="Introduction">
@@ -374,7 +396,8 @@
     <div class="wrap"><span>&copy; <span id="year">2026</span> Anis Kehila</span><span>Hand-written HTML, CSS &amp; a little JS.</span></div>
   </footer>
 
-  <script src="main.js?v=11"></script>
-  <script src="beliefs.js?v=11"></script>
+  <script src="main.js?v=12"></script>
+  <script src="beliefs.js?v=12"></script>
+  <script src="island.js?v=12"></script>
 </body>
 </html>

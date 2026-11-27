@@ -1,0 +1,52 @@
+/* Dynamic island: the header pill grows to talk, and opens wide at the end of the page */
+.pill {
+  position: fixed; left: 50%; top: 13px; transform: translateX(-50%); z-index: 60;
+  width: 172px; background: #0B0B0C; color: #fff; border-radius: 22px;
+  padding: 6px 8px; font-size: 13px; font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+  transition: width .55s cubic-bezier(.3,1.25,.4,1), border-radius .45s, padding .45s, box-shadow .3s;
+}
+.island-row { display: flex; align-items: center; gap: 10px; }
+#pill-label { flex: 1; }
+.island-close { display: grid; place-items: center; width: 0; height: 30px; border-radius: 50%; background: #2a2a2e; color: #fff; opacity: 0; overflow: hidden; transition: width .3s, opacity .2s; }
+.island-close:hover { background: #3a3a3f; }
+
+.island-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.3,1.2,.4,1); }
+.island-inner { overflow: hidden; min-height: 0; }
+.island-msg { font-size: 14px; font-weight: 500; line-height: 1.4; color: #E8EAED; padding: 0 6px; opacity: 0; transform: translateY(-4px); transition: opacity .25s, transform .3s; }
+.island-end { display: none; padding: 4px 6px 8px; }
+
+/* Talking: a short line under the label */
+.pill.talk { width: 340px; }
+.pill.talk .island-body { grid-template-rows: 1fr; }
+.pill.talk .island-msg { opacity: 1; transform: none; padding: 8px 6px 6px; transition-delay: .12s; }
+
+/* End of page: wide panel with a question */
+.pill.end { width: min(620px, calc(100vw - 32px)); padding: 10px 12px; border-radius: 28px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.pill.end .island-body { grid-template-rows: 1fr; }
+.pill.end .island-msg { display: none; }
+.pill.end .island-end { display: block; animation: islandIn .5s .1s both; }
+.pill.end .island-close { width: 30px; opacity: 1; }
+.pill.end .ring { display: none; }
+@keyframes islandIn { from { opacity: 0; transform: translateY(-6px); } }
+.island-kicker { color: var(--yellow); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin: 10px 0 8px; }
+.island-title { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(24px, 3.4vw, 34px); line-height: 1.2; letter-spacing: -0.02em; color: #fff; }
+.island-title em { color: var(--yellow); }
+.island-q { color: #BDC1C6; font-size: 15px; font-weight: 500; margin: 14px 0 14px; }
+.island-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.island-actions button, .island-actions a { padding: 11px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; transition: transform .2s, background .2s; }
+.island-actions button:hover, .island-actions a:hover { transform: translateY(-2px); }
+.ia-light { background: #fff; color: #0B0B0C; }
+.ia-blue { background: var(--blue); color: #fff; }
+.ia-dark { background: #2a2a2e; color: #fff; }
+
+/* Phones: no room in the header, so the island floats at the bottom and only shows when it talks */
+@media (max-width: 960px) {
+  .pill { position: fixed; top: auto; bottom: 16px; opacity: 0; pointer-events: none; transform: translate(-50%, 20px); transition: width .55s cubic-bezier(.3,1.25,.4,1), border-radius .45s, padding .45s, opacity .3s, transform .4s; }
+  .pill.talk, .pill.end { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+  .pill.talk { width: min(340px, calc(100vw - 32px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill, .island-body, .island-msg { transition: none; }
+  .pill.end .island-end { animation: none; }
+}
