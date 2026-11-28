@@ -80,8 +80,10 @@
       stage.classList.remove('on');
       place(s.left + s.width * .78, s.top + s.height * .72);
     };
-    stage.addEventListener('pointermove', e => { stage.classList.add('on'); place(e.clientX, e.clientY); });
-    stage.addEventListener('pointerdown', e => { stage.classList.add('on'); place(e.clientX, e.clientY); });
+    // On touch the lens floats above the finger so the finger doesn't cover the text
+    const at = e => { stage.classList.add('on'); place(e.clientX, e.clientY - (e.pointerType === 'mouse' ? 0 : 80)); };
+    stage.addEventListener('pointermove', at);
+    stage.addEventListener('pointerdown', at);
     stage.addEventListener('pointerleave', park);
     new ResizeObserver(park).observe(stage);
 
