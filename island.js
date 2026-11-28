@@ -31,6 +31,7 @@
     if (island.classList.contains('end')) return;
     msg.textContent = text;
     island.classList.add('talk');
+    window.sfx?.('pop');
     clearTimeout(talkTimer);
     talkTimer = setTimeout(() => island.classList.remove('talk'), 3400);
   };
@@ -58,6 +59,7 @@
     clearTimeout(talkTimer);
     island.classList.remove('talk');
     island.classList.add('end');
+    window.sfx?.('open');
   };
   const closeEnd = () => island.classList.remove('end');
   addEventListener('scroll', () => {

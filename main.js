@@ -121,6 +121,7 @@ new ResizeObserver(() => { dim.textContent = `${frame.offsetWidth} × ${frame.of
     const pick = lines.sort(() => Math.random() - .5).slice(0, 2).join('\n');
     r.textContent = `ANIS & CO\n${t}\n--------\n${pick}\n--------\nTOTAL: ∞\nthanks!`;
     p.classList.add('printing');
+    window.sfx('print');
     toast('Printing… (I actually fixed a Bluetooth printer lib)');
     setTimeout(() => p.classList.remove('printing'), 3600);
   });
@@ -304,5 +305,74 @@ const reveal = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.12 });
 $$('.reveal').forEach(el => reveal.observe(el));
+
+/* ---------- Tech logos on every tag (Simple Icons, vendored in assets/icons) ---------- */
+const ICONS = {
+  'TypeScript': 'typescript', 'React': 'react', 'React + MUI': 'react', 'React Native': 'react', 'Next.js': 'nextdotjs',
+  'TanStack': 'reactquery', 'Tailwind': 'tailwindcss', 'Tailwind CSS': 'tailwindcss', 'MUI': 'mui', 'Expo': 'expo', 'Expo + SQLite': 'expo',
+  'SQLite': 'sqlite', 'Node.js': 'nodedotjs', 'Node / Express': 'nodedotjs', 'Express': 'express', 'NestJS': 'nestjs',
+  'MongoDB': 'mongodb', 'PostgreSQL': 'postgresql', 'MySQL': 'mysql', 'Redis': 'redis', 'Prisma': 'prisma', 'Drizzle': 'drizzle',
+  'Docker': 'docker', 'Linux': 'linux', 'Coolify': 'coolify', 'Git': 'git', 'Java': 'openjdk', 'PHP': 'php', 'Electron': 'electron',
+  'Figma': 'figma', 'MCP': 'modelcontextprotocol', 'AI agents & MCP': 'modelcontextprotocol', 'Turborepo': 'turborepo',
+  'Bluetooth printing': 'bluetooth', 'OSRM routing': 'openstreetmap', 'Firebase': 'firebase',
+};
+const addIcons = root => root.querySelectorAll('.tags span:not(.has-ico)').forEach(t => {
+  const slug = ICONS[t.textContent.trim()];
+  if (!slug) return;
+  t.classList.add('has-ico');
+  t.insertAdjacentHTML('afterbegin', `<img src="assets/icons/${slug}.svg" alt="" width="14" height="14" loading="lazy">`);
+});
+addIcons(document);
+
+/* ---------- Work cards open into a detail view that grows out of the card ---------- */
+(() => {
+  const dlg = $('#case-modal'), body = $('#cm-body');
+  const ease = 'cubic-bezier(.2,.8,.2,1)';
+  let from = null;
+  // Transform that maps the dialog box onto the card box
+  const flip = () => {
+    const c = from.getBoundingClientRect(), d = dlg.getBoundingClientRect();
+    return `translate(${c.left - d.left}px, ${c.top - d.top}px) scale(${c.width / d.width}, ${c.height / d.height})`;
+  };
+  const open = card => {
+    from = card;
+    dlg.className = 'case-modal ' + [...card.classList].filter(k => ['dark', 'yellow', 'blue'].includes(k)).join(' ');
+    const go = card.querySelector('.go');
+    body.innerHTML = `<div class="top">${card.querySelector('.brand').outerHTML}</div><div class="big">${card.querySelector('.big').textContent}</div>`;
+    body.querySelector('.brand span').id = 'cm-title';
+    body.append(card.querySelector('template.more').content.cloneNode(true));
+    body.insertAdjacentHTML('beforeend', `<p class="meta">${card.querySelector('.meta').innerHTML}</p>${go ? go.outerHTML : ''}`);
+    addIcons(body);
+    card.style.transform = '';
+    dlg.showModal();
+    dlg.scrollTop = 0;
+    window.sfx('open');
+    if (reduced) return;
+    card.classList.add('ghost');
+    dlg.animate([{ transform: flip(), borderRadius: '28px' }, { transform: 'none' }], { duration: 520, easing: ease });
+    body.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 0, offset: .35 }, { opacity: 1, transform: 'none' }], { duration: 620, easing: ease });
+  };
+  const close = () => {
+    if (!dlg.open || dlg.classList.contains('closing')) return;
+    window.sfx('close');
+    const done = () => {
+      dlg.classList.remove('closing'); dlg.close();
+      body.getAnimations().forEach(a => a.cancel());
+      from.classList.remove('ghost');
+      from.querySelector('.more-btn').focus({ preventScroll: true });
+    };
+    if (reduced) return done();
+    dlg.classList.add('closing');
+    body.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
+    dlg.animate([{ transform: 'none' }, { transform: flip(), borderRadius: '28px' }], { duration: 420, easing: ease }).finished.then(done, done);
+  };
+  $('.case').forEach(card => card.addEventListener('click', e => {
+    if (e.target.closest('a')) return; // the "Visit" link still just navigates
+    open(card);
+  }));
+  $('#cm-close').addEventListener('click', close);
+  dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); }); // backdrop
+})();
 
 $('#year').textContent = new Date().getFullYear();
