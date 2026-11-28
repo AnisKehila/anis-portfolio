@@ -241,3 +241,6 @@ html:has(.case-modal[open]) { overflow: hidden; }
 .cm-close { position: sticky; top: 16px; float: right; margin: 16px 16px 0 0; z-index: 1; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: inherit; background: rgba(127,127,127,.18); transition: background .2s, transform .3s cubic-bezier(.2,.8,.2,1); }
 .cm-close:hover { background: rgba(127,127,127,.3); transform: rotate(90deg); }
 @media (max-width: 640px) { .cm-body { padding: 24px; } .cm-intro { font-size: 18px; } }
+
+.what a.inline { text-decoration: underline; text-decoration-color: var(--blue); text-underline-offset: 3px; font-weight: 600; color: var(--ink); }
+.what a.inline:hover { color: var(--blue); }
