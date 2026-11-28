@@ -366,7 +366,7 @@ addIcons(document);
     body.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
     dlg.animate([{ transform: 'none' }, { transform: flip(), borderRadius: '28px' }], { duration: 420, easing: ease }).finished.then(done, done);
   };
-  $('.case').forEach(card => card.addEventListener('click', e => {
+  $$('.case').forEach(card => card.addEventListener('click', e => {
     if (e.target.closest('a')) return; // the "Visit" link still just navigates
     open(card);
   }));
