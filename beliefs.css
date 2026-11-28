@@ -67,6 +67,9 @@
 .lens { position: absolute; left: 0; top: 0; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 3px solid #0B0B0C; box-shadow: 0 0 0 3px #fff, 0 12px 28px rgba(0,0,0,.2); pointer-events: none; transform: translate(var(--px, 70%), var(--py, 60%)); }
 .lens::after { content: ""; position: absolute; width: 34px; height: 6px; background: #0B0B0C; border-radius: 3px; right: -26px; bottom: -4px; transform: rotate(45deg); }
 
+.lens-stage:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.lens-count { position: absolute; right: 14px; bottom: 10px; font-size: 12px; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; pointer-events: none; }
+
 /* 04 roles */
 .seg { display: inline-flex; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px; gap: 2px; }
 .seg button { padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--ink-2); transition: background .25s, color .25s; }

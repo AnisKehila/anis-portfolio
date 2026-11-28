@@ -84,6 +84,39 @@
     stage.addEventListener('pointerdown', e => { stage.classList.add('on'); place(e.clientX, e.clientY); });
     stage.addEventListener('pointerleave', park);
     new ResizeObserver(park).observe(stage);
+
+    // Click: flip the note over to another request and what was really behind it
+    const PAIRS = [
+      ['Add an export-to-Excel button.', 'Accounting re-types every invoice by hand.'],
+      ['Make the app work offline.', 'Reps lose orders in villages with no signal.'],
+      ['We need a dashboard.', "The manager can't see which rep is behind until month end."],
+      ['Add a deposit field to the booking.', 'Dresses come back damaged and nobody can prove who pays.'],
+      ['Let patients cancel online.', 'Doctors lose half a day to no-shows.'],
+      ['Add more filters to the stock page.', "The warehouse can't spot what's about to expire."],
+    ];
+    const notes = stage.querySelector('.notes'), asked = stage.querySelector('.asked strong'), meantTxt = meant.querySelector('strong');
+    const count = $('#lens-count');
+    let i = 0, busy = false;
+    const swap = () => {
+      i = (i + 1) % PAIRS.length;
+      [asked.textContent, meantTxt.textContent] = PAIRS[i];
+      count.textContent = `${i + 1} / ${PAIRS.length}`;
+    };
+    const next = async () => {
+      if (busy) return;
+      window.sfx?.('pop');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return swap();
+      busy = true;
+      const opt = { duration: 220, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' };
+      await notes.animate([{ transform: 'none', opacity: 1 }, { transform: 'perspective(600px) rotateX(85deg) translateY(-6px)', opacity: .3 }], opt).finished;
+      swap();
+      const back = notes.animate([{ transform: 'perspective(600px) rotateX(-85deg) translateY(6px)', opacity: .3 }, { transform: 'none', opacity: 1 }], { ...opt, duration: 320, easing: 'cubic-bezier(.2,.9,.3,1.3)' });
+      await back.finished;
+      notes.getAnimations().forEach(a => a.cancel());
+      busy = false;
+    };
+    stage.addEventListener('click', next);
+    stage.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
   }
 
   /* 05 AI seesaw: stakes decide who holds the controls */

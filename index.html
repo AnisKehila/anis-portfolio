@@ -11,10 +11,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=16">
-  <link rel="stylesheet" href="motion.css?v=16">
-  <link rel="stylesheet" href="beliefs.css?v=16">
-  <link rel="stylesheet" href="island.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="motion.css?v=17">
+  <link rel="stylesheet" href="beliefs.css?v=17">
+  <link rel="stylesheet" href="island.css?v=17">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -354,13 +354,14 @@
               <h3>Understand the business first.</h3>
               <p>Every request arrives as a feature. I go to the warehouse floor and find the workflow behind it before writing a line.</p>
             </div>
-            <div class="stage lens-stage" id="st-lens">
+            <div class="stage lens-stage" id="st-lens" tabindex="0" role="button" aria-label="Show another request and what it really meant">
               <div class="notes">
                 <div class="note asked"><small>What was asked</small><strong>Add an export-to-Excel button.</strong></div>
                 <div class="note meant" aria-hidden="true"><small>What was meant</small><strong>Accounting re-types every invoice by hand.</strong></div>
               </div>
               <span class="lens" aria-hidden="true"></span>
-              <span class="stage-hint">Move the lens over the request</span>
+              <span class="stage-hint">Move the lens · click for another</span>
+              <span class="lens-count" id="lens-count" aria-hidden="true">1 / 6</span>
             </div>
           </article>
 
@@ -432,9 +433,9 @@
     <div class="wrap"><span>&copy; <span id="year">2026</span> Anis Kehila</span><span>Hand-written HTML, CSS &amp; a little JS.</span></div>
   </footer>
 
-  <script src="sound.js?v=16"></script>
-  <script src="main.js?v=16"></script>
-  <script src="beliefs.js?v=16"></script>
-  <script src="island.js?v=16"></script>
+  <script src="sound.js?v=17"></script>
+  <script src="main.js?v=17"></script>
+  <script src="beliefs.js?v=17"></script>
+  <script src="island.js?v=17"></script>
 </body>
 </html>
