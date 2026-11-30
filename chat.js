@@ -22,7 +22,7 @@
     [/fullloyal|full loyal|\berp\b|\bsfa\b|sales force|distribution|\bsic\b|current job|now working|work now/,
       "FULLLOYAL is an ERP and sales force automation ecosystem for distribution companies: six apps on one backend, from the warehouse to the rep in the field. Anis leads the build at SIC Entreprise since 2024: React + MUI back office, Node / Express and MongoDB, an offline-first Expo + SQLite field app, OSRM routing and an MCP adapter.", { label: 'Read the FULLLOYAL case study', fn: () => { location.href = 'fullloyal.html'; } }],
     [/offline|sync|sqlite|no signal|no internet|local.first/,
-      "Offline-first is his default. In FULLLOYAL, reps keep taking orders with no signal; orders queue on the phone and sync when the network returns. The card at the top of the page simulates exactly that. Turn the wifi off and add orders.", { label: 'Show me the simulation', fn: jump('main') }],
+      "Offline-first is his default. In FULLLOYAL, reps keep taking orders with no signal; orders queue on the phone and sync when the network returns. The FULLLOYAL case study has a live simulation: turn the wifi off and add orders.", { label: 'Try the simulation', fn: () => { location.href = 'fullloyal.html#offline'; } }],
     [/ubins|university|boumerdes|umbb|20 ?%|quota|registration|intern/,
       "UBINS is the University of Boumerdes platform for the 20% master's quota: the seats kept for graduates from other universities or earlier years. As a web intern in 2022, Anis helped move that registration from paper to the web, with frontend work and SEO on a live site.", { label: 'Open the UBINS story', fn: openCard(1) }],
     [/wareed|doctor|health|patient|appointment|clinic/,

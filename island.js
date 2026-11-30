@@ -20,7 +20,7 @@
   const FACTS = [
     'This page has no framework. Plain HTML, CSS and a little JS.',
     'The printer up top is real: I fixed a Bluetooth printer library so field reps can print receipts.',
-    'The sync card in the hero copies how FULLLOYAL works offline.',
+    'The badge in the hero swings. Drag it, then click to flip it.',
     'The dotted underline under my name? Click it. There are other sides.',
     'Press the grid icon next to the logo to see the 12-column layout.',
   ];

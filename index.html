@@ -11,11 +11,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=34">
-  <link rel="stylesheet" href="motion.css?v=34">
-  <link rel="stylesheet" href="beliefs.css?v=34">
-  <link rel="stylesheet" href="island.css?v=34">
-  <link rel="stylesheet" href="chat.css?v=34">
+  <link rel="stylesheet" href="styles.css?v=35">
+  <link rel="stylesheet" href="motion.css?v=35">
+  <link rel="stylesheet" href="beliefs.css?v=35">
+  <link rel="stylesheet" href="island.css?v=35">
+  <link rel="stylesheet" href="badge.css?v=35">
+  <link rel="stylesheet" href="chat.css?v=35">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -130,29 +131,34 @@
             <a class="link" href="#contact">or just say hi <span><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
           </div>
         </div>
-        <div class="sync-card" id="sync">
-          <span class="sim-tag">Live simulation · FULLLOYAL</span>
-          <div class="sync-net" aria-hidden="true">
-            <div class="node">
-              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
-              <span>Field app</span>
-              <b class="queue" id="sync-q">0</b>
-            </div>
-            <div class="wire" id="sync-wire"><span class="cut">×</span></div>
-            <div class="node">
-              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 7.9z"/></svg>
-              <span>Server</span>
+        <div class="badge-wrap" id="badge">
+          <div class="swing" id="badge-swing">
+            <span class="strap" aria-hidden="true"></span>
+            <span class="clip" aria-hidden="true"></span>
+            <div class="badge-card" id="badge-card" data-sfx="none" role="button" tabindex="0" aria-pressed="false" aria-label="Anis's badge. Click or press Enter to flip it, drag to swing it.">
+              <div class="face front">
+                <div class="b-top"><span>A.Kehila</span><span class="b-slot" aria-hidden="true"></span><span>Dev pass</span></div>
+                <img class="b-photo" src="assets/me.jpg" alt="Anis Kehila" width="400" height="400" draggable="false">
+                <h3>Anis Kehila</h3>
+                <p class="b-role">Full-stack developer</p>
+                <dl class="b-meta"><div><dt>Based in</dt><dd>Algeria</dd></div><div><dt>My time</dt><dd id="b-time">--:--</dd></div></dl>
+                <p class="b-status"><i></i>Available for projects</p>
+                <span class="b-code" aria-hidden="true"></span>
+              </div>
+              <div class="face back">
+                <h4>Quick facts</h4>
+                <ul>
+                  <li><b>Shipping since</b>2022, for real users</li>
+                  <li><b>Studied</b>M.Sc. Information Technology, University of Boumerdes</li>
+                  <li><b>Works in</b>React, React Native, Node.js</li>
+                  <li><b>Cares about</b>Software people don't have to fight</li>
+                </ul>
+                <span class="b-mail">aniskehila22@gmail.com</span>
+                <small>Click to flip back</small>
+              </div>
             </div>
           </div>
-          <ul class="sync-list" id="sync-list"></ul>
-          <div class="sync-ctl">
-            <button class="wifi" id="sync-wifi" aria-pressed="true">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16.1a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/></svg>
-              <span>Online</span>
-            </button>
-            <button class="add" id="sync-add">+ New order</button>
-          </div>
-          <div class="caption" id="sync-caption" aria-live="polite">Offline-first, by default.</div>
+          <p class="b-hint" aria-hidden="true">Drag to swing · click to flip</p>
         </div>
       </div>
       <div class="hero-foot" aria-hidden="true">
@@ -445,10 +451,11 @@
     <div class="wrap"><span>&copy; <span id="year">2026</span> Anis Kehila</span><span>Hand-written HTML, CSS &amp; a little JS.</span></div>
   </footer>
 
-  <script src="sound.js?v=34"></script>
-  <script src="main.js?v=34"></script>
-  <script src="beliefs.js?v=34"></script>
-  <script src="island.js?v=34"></script>
-  <script src="chat.js?v=34"></script>
+  <script src="sound.js?v=35"></script>
+  <script src="badge.js?v=35"></script>
+  <script src="main.js?v=35"></script>
+  <script src="beliefs.js?v=35"></script>
+  <script src="island.js?v=35"></script>
+  <script src="chat.js?v=35"></script>
 </body>
 </html>

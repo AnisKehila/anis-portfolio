@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital@1&family=Changa:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=32">
-  <link rel="stylesheet" href="motion.css?v=32">
-  <link rel="stylesheet" href="case.css?v=32">
-  <link rel="stylesheet" href="fullloyal.css?v=32">
+  <link rel="stylesheet" href="styles.css?v=35">
+  <link rel="stylesheet" href="motion.css?v=35">
+  <link rel="stylesheet" href="case.css?v=35">
+  <link rel="stylesheet" href="fullloyal.css?v=35">
 </head>
 <body class="cs fl">
   <a class="skip" href="#main">Skip to content</a>
@@ -73,6 +73,42 @@
           <div class="ba-col after">
             <h3>With FULLLOYAL</h3>
             <ul><li>Prices and rules are automated</li><li>Offers and packs apply correctly</li><li>Stock stays synchronized</li><li>Offline work syncs automatically</li><li>Quotas and constraints are enforced</li><li>Managers see operations in real time</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Offline-first sync -->
+    <section class="cs-sec" id="offline">
+      <div class="wrap two">
+        <div class="reveal">
+          <p class="eyebrow">Offline-first</p>
+          <h2>No signal? <em>Keep selling.</em></h2>
+          <p class="prose-p">Reps work in villages and basements where the network drops. The seller app saves every order on the phone first, queues it, and syncs when the signal comes back, without duplicates. Turn the wifi off and add a few orders.</p>
+        </div>
+        <div class="reveal sync-host">
+          <div class="sync-card" id="sync">
+            <div class="sync-net" aria-hidden="true">
+              <div class="node">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+                <span>Field app</span>
+                <b class="queue" id="sync-q">0</b>
+              </div>
+              <div class="wire" id="sync-wire"><span class="cut">×</span></div>
+              <div class="node">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 7.9z"/></svg>
+                <span>Server</span>
+              </div>
+            </div>
+            <ul class="sync-list" id="sync-list"></ul>
+            <div class="sync-ctl">
+              <button class="wifi" id="sync-wifi" aria-pressed="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16.1a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/></svg>
+                <span>Online</span>
+              </button>
+              <button class="add" id="sync-add">+ New order</button>
+            </div>
+            <div class="caption" id="sync-caption" aria-live="polite">Offline-first, by default.</div>
           </div>
         </div>
       </div>
@@ -228,8 +264,9 @@
     <div class="wrap"><span>&copy; 2026 Anis Kehila</span><span>FULLLOYAL product imagery and client logos from fullloyal.com, SIC Entreprise.</span></div>
   </footer>
 
-  <script src="sound.js?v=32"></script>
-  <script src="case.js?v=32"></script>
-  <script src="fullloyal.js?v=32"></script>
+  <script src="sound.js?v=35"></script>
+  <script src="case.js?v=35"></script>
+  <script src="sync.js?v=35"></script>
+  <script src="fullloyal.js?v=35"></script>
 </body>
 </html>
