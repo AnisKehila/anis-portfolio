@@ -312,7 +312,7 @@ const ICONS = {
   'TanStack': 'reactquery', 'Tailwind': 'tailwindcss', 'Tailwind CSS': 'tailwindcss', 'MUI': 'mui', 'Expo': 'expo', 'Expo + SQLite': 'expo',
   'SQLite': 'sqlite', 'Node.js': 'nodedotjs', 'Node / Express': 'nodedotjs', 'Express': 'express', 'NestJS': 'nestjs',
   'MongoDB': 'mongodb', 'PostgreSQL': 'postgresql', 'MySQL': 'mysql', 'Redis': 'redis', 'Prisma': 'prisma', 'Drizzle': 'drizzle',
-  'Docker': 'docker', 'Linux': 'linux', 'Coolify': 'coolify', 'Git': 'git', 'Java': 'openjdk', 'PHP': 'php', 'Electron': 'electron',
+  'Docker': 'docker', 'Linux': 'linux', 'Coolify': 'coolify', 'Git': 'git', 'Java': 'openjdk', 'PHP': 'php', 'Bootstrap': 'bootstrap', 'Electron': 'electron',
   'Figma': 'figma', 'MCP': 'modelcontextprotocol', 'AI agents & MCP': 'modelcontextprotocol', 'Turborepo': 'turborepo',
   'Bluetooth printing': 'bluetooth', 'OSRM routing': 'openstreetmap', 'Firebase': 'firebase',
 };
