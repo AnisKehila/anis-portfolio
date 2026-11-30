@@ -309,7 +309,7 @@ $$('.reveal').forEach(el => reveal.observe(el));
 /* ---------- Tech logos on every tag (Simple Icons, vendored in assets/icons) ---------- */
 const ICONS = {
   'TypeScript': 'typescript', 'React': 'react', 'React + MUI': 'react', 'React Native': 'react', 'Next.js': 'nextdotjs',
-  'TanStack': 'reactquery', 'Tailwind': 'tailwindcss', 'Tailwind CSS': 'tailwindcss', 'MUI': 'mui', 'Expo': 'expo', 'Expo + SQLite': 'expo',
+  'TanStack': 'reactquery', 'React Query': 'reactquery', 'Sass': 'sass', 'Tailwind': 'tailwindcss', 'Tailwind CSS': 'tailwindcss', 'MUI': 'mui', 'Expo': 'expo', 'Expo + SQLite': 'expo',
   'SQLite': 'sqlite', 'Node.js': 'nodedotjs', 'Node / Express': 'nodedotjs', 'Express': 'express', 'NestJS': 'nestjs',
   'MongoDB': 'mongodb', 'PostgreSQL': 'postgresql', 'MySQL': 'mysql', 'Redis': 'redis', 'Prisma': 'prisma', 'Drizzle': 'drizzle',
   'Docker': 'docker', 'Linux': 'linux', 'Coolify': 'coolify', 'Git': 'git', 'Java': 'openjdk', 'PHP': 'php', 'Bootstrap': 'bootstrap', 'Electron': 'electron',
