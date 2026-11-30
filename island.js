@@ -61,7 +61,7 @@
       clearTimeout(talkTimer);
       if (!island.classList.contains('talk')) {
         const name = sections[current]?.dataset.label;
-        msg.textContent = (LINES[name]?.down || 'Ask me anything.') + ' Or tap ✦ Ask to chat.';
+        msg.textContent = (LINES[name]?.down || 'Ask me anything.') + ' Or click ✦ Ask to chat.';
         island.classList.add('talk');
       }
     });
