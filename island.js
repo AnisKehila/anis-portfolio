@@ -25,7 +25,7 @@
     'Press the grid icon next to the logo to see the 12-column layout.',
   ];
 
-  let current = -1, talkTimer, endShown = false, factIdx = 0;
+  let current = -1, talkTimer, endShown = false, factIdx = 0, hovering = false;
 
   const say = text => {
     if (island.classList.contains('end') || island.classList.contains('chat')) return;
@@ -33,7 +33,7 @@
     island.classList.add('talk');
     window.sfx?.('pop');
     clearTimeout(talkTimer);
-    talkTimer = setTimeout(() => island.classList.remove('talk'), 3400);
+    talkTimer = setTimeout(() => { if (!hovering) island.classList.remove('talk'); }, 3400);
   };
 
   const enter = i => {
@@ -52,6 +52,25 @@
     entries.forEach(e => { if (e.isIntersecting) enter(sections.indexOf(e.target)); });
   }, { rootMargin: '-45% 0px -50% 0px' });
   sections.forEach(s => io.observe(s));
+
+  /* Hover peek: the island opens while the pointer rests on it, with this section's line */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    island.addEventListener('pointerenter', () => {
+      hovering = true;
+      if (island.classList.contains('end') || island.classList.contains('chat')) return;
+      clearTimeout(talkTimer);
+      if (!island.classList.contains('talk')) {
+        const name = sections[current]?.dataset.label;
+        msg.textContent = (LINES[name]?.down || 'Ask me anything.') + ' Or tap ✦ Ask to chat.';
+        island.classList.add('talk');
+      }
+    });
+    island.addEventListener('pointerleave', () => {
+      hovering = false;
+      clearTimeout(talkTimer);
+      talkTimer = setTimeout(() => island.classList.remove('talk'), 350);
+    });
+  }
 
   /* End panel */
   const openEnd = () => {
