@@ -10,7 +10,7 @@
   const sections = [...document.querySelectorAll('section[data-label]')];
 
   const LINES = {
-    Intro:   { down: "Hi, I'm the pill. I'll narrate as you scroll.", up: 'Back at the start. Try clicking my name.' },
+    Intro:   { down: "Hi, I'm the pill. I'll narrate as you scroll or ask me anything.", up: 'Back at the start. Try clicking my name.' },
     Work:    { down: 'Four systems, all running in production.', up: 'Back to the work. Hover a card, it tilts.' },
     Path:    { down: 'From university intern to leading an ERP.', up: 'Rewinding the path.' },
     Toolbox: { down: 'Boring tools, on purpose. They hold up.', up: 'Tools again. Same ones, still boring.' },
