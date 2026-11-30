@@ -11,10 +11,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=26">
-  <link rel="stylesheet" href="motion.css?v=26">
-  <link rel="stylesheet" href="beliefs.css?v=26">
-  <link rel="stylesheet" href="island.css?v=26">
+  <link rel="stylesheet" href="styles.css?v=27">
+  <link rel="stylesheet" href="motion.css?v=27">
+  <link rel="stylesheet" href="beliefs.css?v=27">
+  <link rel="stylesheet" href="island.css?v=27">
+  <link rel="stylesheet" href="chat.css?v=27">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -59,6 +60,7 @@
         <div class="island-row">
           <span class="eyes" aria-hidden="true"><span class="eye"></span><span class="eye"></span></span>
           <span id="pill-label" aria-hidden="true">Intro</span>
+          <button class="island-ask" id="island-ask" aria-label="Ask a question about Anis"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/></svg>Ask</button>
           <svg class="ring" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" /><circle id="ring" cx="11" cy="11" r="9" /></svg>
           <button class="island-close" id="island-close" aria-label="Close">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -76,6 +78,15 @@
                 <button data-a="no" class="ia-blue">Not really</button>
                 <button data-a="fact" class="ia-dark">Surprise me</button>
               </div>
+            </div>
+            <div class="island-chat">
+              <ol class="chat-log" id="chat-log" role="log" aria-live="polite" aria-label="Conversation"></ol>
+              <div class="chat-sugg" id="chat-sugg"></div>
+              <form class="chat-form" id="chat-form">
+                <input id="chat-in" autocomplete="off" maxlength="200" placeholder="Ask about Anis's work…" aria-label="Your question">
+                <button aria-label="Send"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+              </form>
+              <p class="chat-note">Runs in your browser. No AI service, zero network requests.</p>
             </div>
           </div>
         </div>
@@ -434,9 +445,10 @@
     <div class="wrap"><span>&copy; <span id="year">2026</span> Anis Kehila</span><span>Hand-written HTML, CSS &amp; a little JS.</span></div>
   </footer>
 
-  <script src="sound.js?v=26"></script>
-  <script src="main.js?v=26"></script>
-  <script src="beliefs.js?v=26"></script>
-  <script src="island.js?v=26"></script>
+  <script src="sound.js?v=27"></script>
+  <script src="main.js?v=27"></script>
+  <script src="beliefs.js?v=27"></script>
+  <script src="island.js?v=27"></script>
+  <script src="chat.js?v=27"></script>
 </body>
 </html>

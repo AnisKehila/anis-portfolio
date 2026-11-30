@@ -28,7 +28,7 @@
   let current = -1, talkTimer, endShown = false, factIdx = 0;
 
   const say = text => {
-    if (island.classList.contains('end')) return;
+    if (island.classList.contains('end') || island.classList.contains('chat')) return;
     msg.textContent = text;
     island.classList.add('talk');
     window.sfx?.('pop');
@@ -55,6 +55,7 @@
 
   /* End panel */
   const openEnd = () => {
+    if (island.classList.contains('chat')) return; // don't interrupt a conversation
     endShown = true;
     clearTimeout(talkTimer);
     island.classList.remove('talk');

@@ -1,0 +1,43 @@
+/* "Ask" guide inside the island */
+.pill { width: 222px; }
+.island-ask { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: #2a2a2e; color: var(--yellow); font-size: 12px; font-weight: 700; transition: background .2s, transform .2s; }
+.island-ask:hover { background: #3a3a3f; transform: translateY(-1px); }
+.island-chat { display: none; padding: 6px 4px 4px; }
+
+.pill.chat { width: min(460px, calc(100vw - 32px)); padding: 10px 12px; border-radius: 26px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.pill.chat .island-body { grid-template-rows: 1fr; }
+.pill.chat .island-msg, .pill.chat .island-end, .pill.chat .ring { display: none; }
+.pill.chat .island-chat { display: block; animation: islandIn .45s .08s both; }
+.pill.chat .island-close { width: 30px; opacity: 1; }
+.pill.chat .island-ask { background: var(--yellow); color: #0B0B0C; }
+
+.chat-log { list-style: none; padding: 4px 2px; margin: 0; max-height: min(320px, 48vh); overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; scrollbar-width: thin; scrollbar-color: #3a3a3f transparent; }
+.chat-log li { max-width: 88%; padding: 9px 13px; border-radius: 16px; font-size: 14px; font-weight: 500; line-height: 1.45; animation: islandIn .3s both; }
+.chat-log .bot { align-self: flex-start; background: #1f1f23; color: #E8EAED; border-bottom-left-radius: 6px; }
+.chat-log .me { align-self: flex-end; background: var(--blue); color: #fff; border-bottom-right-radius: 6px; }
+.chat-log .typing { width: 52px; height: 34px; background: #1f1f23 radial-gradient(circle, #9AA0A6 2.5px, transparent 3px) 0 50% / 13px 13px repeat-x; background-origin: content-box; animation: typing .9s steps(4) infinite; }
+@keyframes typing { 50% { opacity: .45; } }
+.chat-go { display: block; margin-top: 8px; padding: 6px 12px; border-radius: 999px; background: #fff; color: #0B0B0C; font-size: 13px; font-weight: 700; transition: transform .2s; }
+.chat-go:hover { transform: translateX(2px); }
+
+.chat-sugg { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 2px 0; }
+.chat-sugg[hidden] { display: none; }
+.chat-sugg button { padding: 7px 12px; border-radius: 999px; border: 1px solid #3a3a3f; color: #E8EAED; font-size: 13px; font-weight: 600; transition: background .2s, border-color .2s; }
+.chat-sugg button:hover { background: #2a2a2e; border-color: #5f6368; }
+
+.chat-form { display: flex; gap: 8px; margin-top: 10px; }
+.chat-form input { flex: 1; min-width: 0; padding: 10px 14px; border-radius: 999px; border: 1px solid #3a3a3f; background: #161618; color: #fff; font: inherit; font-size: 16px; font-weight: 500; outline: none; transition: border-color .2s; }
+.chat-form input:focus { border-color: var(--yellow); }
+.chat-form button { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--yellow); color: #0B0B0C; transition: transform .2s; }
+.chat-form button:hover { transform: translateY(-2px); }
+.chat-note { margin: 8px 4px 0; font-size: 11px; font-weight: 500; color: #9AA0A6; }
+
+/* Phones: keep a compact island at the bottom so the guide is always one tap away */
+@media (max-width: 960px) {
+  .pill { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+  .pill.chat { width: calc(100vw - 24px); }
+  .chat-log { max-height: 42vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill.chat .island-chat, .chat-log li, .chat-log .typing { animation: none; }
+}
