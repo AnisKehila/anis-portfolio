@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wareed case study · Anis Kehila</title>
+  <meta name="description" content="Wareed connects patients with clinics and doctors. A final-year team project where Anis Kehila built the web frontend.">
+  <meta name="theme-color" content="#F8F9FA">
+  <link rel="icon" href="assets/logos/wareed.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital@1&family=Outfit:wght@500;600;700&family=Poppins:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=31">
+  <link rel="stylesheet" href="motion.css?v=31">
+  <link rel="stylesheet" href="wareed.css?v=31">
+</head>
+<body class="cs">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header scrolled">
+    <div class="wrap">
+      <a class="back" href="index.html#work"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All work</a>
+      <a class="logo" href="index.html">A.Kehila</a>
+      <button class="icon-link sound-btn" id="sound-btn" aria-pressed="true" aria-label="Mute sound effects"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 6 6M22 9l-6 6"/></svg></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="cs-hero">
+      <div class="wrap">
+        <p class="eyebrow">Case study · 2023</p>
+        <div class="cs-title">
+          <img src="assets/logos/wareed.png" alt="" width="64" height="64">
+          <h1>Wareed</h1>
+        </div>
+        <p class="cs-lead">Booking a doctor shouldn't need <em>paper, a pen and a trip</em> to the clinic. Wareed connects patients with clinics and doctors, on the web and on mobile.</p>
+        <dl class="facts">
+          <div><dt>My role</dt><dd>Frontend developer</dd></div>
+          <div><dt>Team</dt><dd>Four people</dd></div>
+          <div><dt>Context</dt><dd>Final-year university project</dd></div>
+          <div><dt>Platforms</dt><dd>Web app, mobile app, API</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn magnetic" href="https://wareed-seven.vercel.app/" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>Open the live app</a>
+          <a class="link" href="#booking">or try the booking flow here <span>→</span></a>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="shots">
+          <figure class="browser reveal">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>wareed-seven.vercel.app</span></div>
+            <img src="assets/wareed/app-home.png" alt="Wareed home page on desktop: 'Find your doctor and get the care you need', with a search by doctor, clinic, specialty and town" width="1440" height="900">
+          </figure>
+          <figure class="mobile-shot reveal">
+            <img src="assets/wareed/app-mobile.png" alt="The same page on a phone, with the search stacked vertically" width="372" height="803">
+          </figure>
+        </div>
+        <p class="cap">The web app I built, as it runs today, on desktop and on a phone.</p>
+      </div>
+    </section>
+
+    <!-- Problem / solution -->
+    <section class="cs-sec">
+      <div class="wrap two">
+        <div class="reveal">
+          <p class="eyebrow">The problem</p>
+          <h2>Clinics still ran on <em>paper.</em></h2>
+        </div>
+        <div class="reveal prose">
+          <p>Many clinics and doctors scheduled appointments and kept patient records with pen and paper. That meant errors, lost time, and a patient who had to show up in person just to get a slot.</p>
+          <p>Finding the right doctor was its own problem: patients had no easy way to see which clinics were nearby, what specialties they offered, or when anyone was free.</p>
+        </div>
+      </div>
+      <div class="wrap">
+        <ol class="steps">
+          <li class="reveal"><span>01</span><h3>Search</h3><p>Find a clinic or doctor by specialty, availability and town.</p></li>
+          <li class="reveal"><span>02</span><h3>Schedule</h3><p>Pick a time slot and book online, no phone call or queue.</p></li>
+          <li class="reveal"><span>03</span><h3>Visit</h3><p>Show up at the right time. The clinic already has your details.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Interactive booking demo -->
+    <section class="cs-sec tint" id="booking">
+      <div class="wrap two">
+        <div class="reveal">
+          <p class="eyebrow">Try it</p>
+          <h2>Book in <em>three taps.</em></h2>
+          <p class="prose-p">A miniature of the patient flow. Pick a specialty, a day and a time, then book. On the real platform, the appointment lands in the clinic's dashboard and both sides get notified.</p>
+          <p class="demo-note">Demo data: made-up doctors and clinics, runs in your browser.</p>
+        </div>
+        <div class="phone reveal" id="demo">
+          <div class="ph-top"><img src="assets/logos/wareed.png" alt="" width="22" height="22"><b>Wareed</b></div>
+          <div class="ph-body">
+            <p class="ph-label">Specialty</p>
+            <div class="chips" id="d-spec" role="radiogroup" aria-label="Specialty"></div>
+            <div class="doc" id="d-doc" aria-live="polite"></div>
+            <p class="ph-label">Day</p>
+            <div class="chips days" id="d-day" role="radiogroup" aria-label="Day"></div>
+            <p class="ph-label">Time</p>
+            <div class="chips slots" id="d-slot" role="radiogroup" aria-label="Time"></div>
+            <button class="book" id="d-book" disabled>Pick a time</button>
+          </div>
+          <div class="ticket" id="d-ticket" aria-live="polite" hidden>
+            <div class="tick"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div>
+            <h3>Appointment booked</h3>
+            <p id="d-sum"></p>
+            <small>The clinic sees it on its dashboard. You get an email.</small>
+            <button class="again" id="d-again">Book another</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What it does -->
+    <section class="cs-sec">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <p class="eyebrow">The platform</p>
+            <h2>Two sides, <em>one system.</em></h2>
+          </div>
+          <p>Patients and clinics see different apps on top of the same API, with the right data for each role.</p>
+        </div>
+        <div class="feats">
+          <article class="feat reveal"><h3>For patients</h3><ul><li>Search clinics and doctors by specialty, availability and location</li><li>Doctor and clinic profiles</li><li>Online booking and sign-up</li><li>Email and in-app notifications</li></ul></article>
+          <article class="feat reveal"><h3>For clinics</h3><ul><li>A dashboard for the day</li><li>The appointments list, ready to manage</li><li>Patient data, digital instead of paper</li><li>File uploads for records and documents</li></ul></article>
+          <article class="feat reveal"><h3>Under the hood</h3><ul><li>Typed Node.js API with authentication and roles</li><li>Relational schema on PostgreSQL with Prisma</li><li>Email service and notification system</li><li>Docker and Docker Compose on DigitalOcean</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- My part -->
+    <section class="cs-sec dark">
+      <div class="wrap two">
+        <div class="reveal">
+          <p class="eyebrow">My part</p>
+          <h2>The web <em>frontend.</em></h2>
+        </div>
+        <div class="reveal prose">
+          <p>I built the web app: the pages patients use to search and book, and the views clinics use to run their day. I turned the designer's Figma into React components with Material UI and Sass, and used React Query to keep server data fresh without hand-written loading states everywhere.</p>
+          <div class="tags" id="my-tags"><span>React</span><span>MUI</span><span>Sass</span><span>React Query</span><span>JavaScript</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="cs-sec">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <p class="eyebrow">The team</p>
+            <h2>Four people, <em>clear lanes.</em></h2>
+          </div>
+          <p>Splitting the work by layer kept us out of each other's way. The lesson I kept: separate concerns, ship a small version first, then iterate on what users say.</p>
+        </div>
+        <div class="team">
+          <a class="mate reveal" href="https://www.behance.net/abdelhadibadji" target="_blank" rel="noopener"><span class="av">AB</span><b>Abdelhadi Badji</b><small>Design &amp; brand</small><span class="stack">Figma · Illustrator · Photoshop</span></a>
+          <div class="mate reveal me"><span class="av">AK</span><b>Anis Kehila</b><small>Web frontend · me</small><span class="stack">React · MUI · Sass · React Query</span></div>
+          <a class="mate reveal" href="https://dasezolio.vercel.app" target="_blank" rel="noopener"><span class="av">MB</span><b>Mohamed Benguezzou</b><small>Mobile app</small><span class="stack">React Native · Expo · Tailwind</span></a>
+          <a class="mate reveal" href="https://ouanis.com/en/projects/wareed" target="_blank" rel="noopener"><span class="av">MO</span><b>Mohamed Ouanis Idja</b><small>Backend &amp; DevOps</small><span class="stack">TypeScript · Express · Prisma · Docker</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Identity -->
+    <section class="cs-sec tint">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <p class="eyebrow">Identity</p>
+            <h2>A drop, a W, <em>a heart.</em></h2>
+          </div>
+          <p>The mark combines a blood drop, the letter W and a heart, built on a 45° grid. Visual identity by Abdelhadi Badji.</p>
+        </div>
+        <figure class="wide reveal"><img src="assets/wareed/logo-concept.webp" alt="Logo construction: blood drop plus letter W plus heart equals the Wareed mark" loading="lazy" width="1400" height="608"></figure>
+        <div class="palette">
+          <button class="sw reveal" style="--c:#0C96C5" data-hex="#0C96C5"><i></i><b>Capri Blue</b><span>#0C96C5</span></button>
+          <button class="sw reveal" style="--c:#00CACD" data-hex="#00CACD"><i></i><b>Blue Green</b><span>#00CACD</span></button>
+          <div class="type reveal"><span class="aa outfit">Aa</span><b>Outfit</b><span>Headings</span></div>
+          <div class="type reveal"><span class="aa poppins">Aa</span><b>Poppins</b><span>Body</span></div>
+        </div>
+        <div class="gallery">
+          <img class="reveal" src="assets/wareed/logo-3d.webp" alt="Wareed logo embossed on paper" loading="lazy">
+          <img class="reveal" src="assets/wareed/letterhead.webp" alt="Wareed letterhead with the tagline Revolutionizing Medical Services for a Healthier Tomorrow" loading="lazy">
+          <img class="reveal" src="assets/wareed/stationery.webp" alt="Wareed stationery: letter, cards and cup" loading="lazy">
+          <img class="reveal" src="assets/wareed/cards.webp" alt="Wareed business cards" loading="lazy">
+          <img class="reveal" src="assets/wareed/poster-ar.webp" alt="Arabic street poster: search, book and visit your doctor" loading="lazy">
+          <img class="reveal" src="assets/wareed/brochure.webp" alt="Bilingual Wareed brochure" loading="lazy">
+          <img class="reveal" src="assets/wareed/billboard.webp" alt="Wareed billboard by a road" loading="lazy">
+          <img class="reveal" src="assets/wareed/flyer.webp" alt="Wareed flyer: Search, Schedule and Visit your doctor" loading="lazy">
+        </div>
+        <p class="cap">More on <a href="https://www.behance.net/gallery/204764791/Visual-Identity-Wareed-Online-Appointments-booking" target="_blank" rel="noopener">Behance ↗</a> and in the <a href="https://ouanis.com/en/projects/wareed" target="_blank" rel="noopener">team case study ↗</a>.</p>
+      </div>
+    </section>
+
+    <!-- Stack -->
+    <section class="cs-sec">
+      <div class="wrap two">
+        <div class="reveal">
+          <p class="eyebrow">Team stack</p>
+          <h2>What it's <em>made of.</em></h2>
+        </div>
+        <div class="reveal stackgrid">
+          <div><h3>Web</h3><div class="tags"><span>React</span><span>MUI</span><span>Sass</span><span>React Query</span></div></div>
+          <div><h3>Mobile</h3><div class="tags"><span>React Native</span><span>Expo</span><span>Tailwind</span></div></div>
+          <div><h3>Backend</h3><div class="tags"><span>TypeScript</span><span>Node.js</span><span>Express</span><span>Prisma</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span></div></div>
+          <div><h3>Design</h3><div class="tags"><span>Figma</span><span>Illustrator</span><span>Photoshop</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-next">
+      <div class="wrap reveal">
+        <p class="eyebrow">Next</p>
+        <h2>Back to <a href="index.html#work"><em>all the work</em> →</a></h2>
+        <p>Or <a class="link" href="mailto:aniskehila22@gmail.com">email me</a> about a project like this.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer>
+    <div class="wrap"><span>&copy; 2026 Anis Kehila</span><span>Wareed brand and imagery by Abdelhadi Badji, used with the team's permission.</span></div>
+  </footer>
+
+  <script src="sound.js?v=31"></script>
+  <script src="wareed.js?v=31"></script>
+</body>
+</html>
