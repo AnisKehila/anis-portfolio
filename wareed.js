@@ -1,35 +1,6 @@
-// Wareed case study: reveals, tech logos, palette copy, and a miniature booking flow
+// Wareed case study: a miniature booking flow (shared page behaviour lives in case.js)
 (() => {
   const $ = s => document.querySelector(s);
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const toast = (msg, ms = 1800) => {
-    const t = $('#toast');
-    t.textContent = msg; t.classList.add('show');
-    clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), ms);
-  };
-
-  /* Reveal on scroll */
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  /* Tech logos (same vendored Simple Icons as the home page) */
-  const ICONS = { 'React': 'react', 'MUI': 'mui', 'Sass': 'sass', 'React Query': 'reactquery', 'JavaScript': null, 'React Native': 'react', 'Expo': 'expo', 'Tailwind': 'tailwindcss',
-    'TypeScript': 'typescript', 'Node.js': 'nodedotjs', 'Express': 'express', 'Prisma': 'prisma', 'PostgreSQL': 'postgresql', 'Redis': 'redis', 'Docker': 'docker', 'Figma': 'figma' };
-  document.querySelectorAll('.tags span').forEach(t => {
-    const slug = ICONS[t.textContent.trim()];
-    if (!slug) return;
-    t.classList.add('has-ico');
-    t.insertAdjacentHTML('afterbegin', `<img src="assets/icons/${slug}.svg" alt="" width="14" height="14" loading="lazy">`);
-  });
-
-  /* Palette: click to copy */
-  document.querySelectorAll('.sw').forEach(b => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.hex); toast(`Copied ${b.dataset.hex}`); }
-    catch { toast(b.dataset.hex); }
-  }));
 
   /* Booking demo. shortcut: fixed demo data, no real availability */
   const SPECS = {
@@ -83,5 +54,4 @@
   }));
 
   render();
-  if (reduced) document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
 })();

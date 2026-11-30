@@ -20,7 +20,7 @@
     [/are you (an? )?(ai|bot|real|gpt|human)|chatgpt|language model|network request|zero request|how do you work|what are you|who are you/,
       "I'm not a language model. I'm a few hundred lines of keyword rules living in this page, so I answer instantly, work offline and send zero network requests. A bit like FULLLOYAL's field app: no signal, still working."],
     [/fullloyal|full loyal|\berp\b|\bsfa\b|sales force|distribution|\bsic\b|current job|now working|work now/,
-      "FULLLOYAL is an ERP and sales force automation ecosystem for distribution companies: six apps on one backend, from the warehouse to the rep in the field. Anis leads the build at SIC Entreprise since 2024: React + MUI back office, Node / Express and MongoDB, an offline-first Expo + SQLite field app, OSRM routing and an MCP adapter.", { label: 'Open the FULLLOYAL story', fn: openCard(0) }],
+      "FULLLOYAL is an ERP and sales force automation ecosystem for distribution companies: six apps on one backend, from the warehouse to the rep in the field. Anis leads the build at SIC Entreprise since 2024: React + MUI back office, Node / Express and MongoDB, an offline-first Expo + SQLite field app, OSRM routing and an MCP adapter.", { label: 'Read the FULLLOYAL case study', fn: () => { location.href = 'fullloyal.html'; } }],
     [/offline|sync|sqlite|no signal|no internet|local.first/,
       "Offline-first is his default. In FULLLOYAL, reps keep taking orders with no signal; orders queue on the phone and sync when the network returns. The card at the top of the page simulates exactly that. Turn the wifi off and add orders.", { label: 'Show me the simulation', fn: jump('main') }],
     [/ubins|university|boumerdes|umbb|20 ?%|quota|registration|intern/,
