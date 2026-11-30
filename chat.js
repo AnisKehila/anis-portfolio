@@ -17,7 +17,7 @@
   // First matching rule wins, so specific topics come before broad ones
   const RULES = [
     [/^\s*(hi|hey|hello|yo|salam|slm|bonjour|salut)\b/, "Hi. Ask me about Anis's projects, his stack, how he works, or whether he's free for a project."],
-    [/are you (an? )?(ai|bot|real|gpt|human)|chatgpt|\bllm\b|language model|offline|request|how do you work|what are you|who are you/,
+    [/are you (an? )?(ai|bot|real|gpt|human)|chatgpt|language model|network request|zero request|how do you work|what are you|who are you/,
       "I'm not a language model. I'm a few hundred lines of keyword rules living in this page, so I answer instantly, work offline and send zero network requests. A bit like FULLLOYAL's field app: no signal, still working."],
     [/fullloyal|full loyal|\berp\b|\bsfa\b|sales force|distribution|\bsic\b|current job|now working|work now/,
       "FULLLOYAL is an ERP and sales force automation ecosystem for distribution companies: six apps on one backend, from the warehouse to the rep in the field. Anis leads the build at SIC Entreprise since 2024: React + MUI back office, Node / Express and MongoDB, an offline-first Expo + SQLite field app, OSRM routing and an MCP adapter.", { label: 'Open the FULLLOYAL story', fn: openCard(0) }],
@@ -54,7 +54,8 @@
     [/thank|thanks|merci|cool|nice|great|awesome/, "Anytime. Anything else you'd like to know?"],
   ];
   const FALLBACK = ["I only know what's on this page, and I didn't catch that one. Try asking about FULLLOYAL, his stack, his beliefs, or whether he's available.", mail];
-  const STARTERS = ['What is FULLLOYAL?', "What's his stack?", 'Is he available?', 'Are you a real AI?'];
+  // Every chip must hit a rule above, never the fallback (asserted below)
+  const STARTERS = ['Who are you?', 'What is FULLLOYAL?', 'Offline sync', 'UBINS & the 20%', 'Wareed', 'Caterings Hub', 'The printer', 'Open source', 'AI & MCP', 'How does he think?', "What's his stack?", 'Education', 'Career path', 'Where is he based?', 'Is he available?', 'Contact'];
 
   const answer = q => {
     const s = ' ' + q.toLowerCase() + ' ';
@@ -76,7 +77,6 @@
     q = q.trim();
     if (!q || busy) return;
     busy = true;
-    sugg.hidden = true;
     add('me', q);
     const [text, go] = answer(q);
     const li = add('bot typing', '');
@@ -105,6 +105,11 @@
     b.addEventListener('click', () => ask(t));
     sugg.append(b);
   });
+  STARTERS.forEach(t => console.assert(answer(t) !== FALLBACK, 'chip falls through: ' + t));
+  // Mouse wheels scroll the chip row sideways
+  sugg.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { sugg.scrollLeft += e.deltaY; e.preventDefault(); }
+  }, { passive: false });
   form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); input.value = ''; });
 
   const open = () => {
