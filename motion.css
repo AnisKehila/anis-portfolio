@@ -244,3 +244,9 @@ html:has(.case-modal[open]) { overflow: hidden; }
 
 .what a.inline { text-decoration: underline; text-decoration-color: var(--blue); text-underline-offset: 3px; font-weight: 600; color: var(--ink); }
 .what a.inline:hover { color: var(--blue); }
+
+/* Press feedback on everything clickable. Uses `scale`, not `transform`, so it stacks on hover lifts, tilts and magnetic offsets */
+:where(button, [role="button"], a.btn, a.go, a.cta, a.icon-link, a.link, a.back, .nav a, .socials a, .archive a, a.mate, .chat-go, .chat-sugg button, a.inline):active:not(:disabled) { scale: .95; }
+:where(.case, .badge-card, .lens-stage, .tbl, .sw, .phone .book, .ia-light, .ia-blue, .ia-dark):active:not(:disabled) { scale: .985; }
+.badge-card:active { scale: .98; }
+@media (prefers-reduced-motion: reduce) { :where(*):active { scale: none !important; } }
